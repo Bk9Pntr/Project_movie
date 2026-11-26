@@ -1,3 +1,5 @@
+/* #region --------------------------- 共通CSS --------------------------- */
+
 /* 背景の半透明レイヤー */
 .modal-overlay {
     position: fixed; /* 画面全体に固定表示 */
@@ -47,8 +49,11 @@
     padding: 16px;
     border-top: 1px solid #dee2e6;
 }
+/* #endregion */
 
-/* #region --------------------------- 保存済みカテゴリ --------------------------- */
+/* #region --------------------------- タグ編集 --------------------------- */
+
+/* 登録済みカテゴリの表示 */
 .saved-category {
     margin-top: 10px;
 
@@ -57,6 +62,80 @@
         font-size:15px;
     }
 }
-/* #endregion */
+
+/* 登録済みタグの表示 */
+.saved-tag {
+    margin-top: 10px;
+
+    span {
+        color: #7F7F7F;
+        font-size: 15px;
+    }
+}
+
+/* タグごとの表示領域 */
+.tagedit-item-container {
+    width: 100%;
+
+    /* 編集中の表示領域 */
+    .tag-edit-inline {
+        display: flex;
+        flex-direction: column; /* 縦方向に並べる */
+        gap: 6px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        background-color: #dceaf8;
+        border-radius: 12px; /* 角を丸く */
+
+        /* タグ名入力欄 */
+        .tag-edit-input {
+            width: 100%; /* 親要素いっぱいに広げる */
+            height: 36px; /* 入力欄の高さ */
+            padding: 6px 10px;
+            box-sizing: border-box;
+            font-size: 14px;
+            border: none; /* 枠線を消す */
+            border-radius: 6px; /* 角を丸く */
+            outline: none; /* 標準のフォーカス枠線を消す */
+            background-color: #fff;
+
+            /* 入力欄のフォーカス時 */
+            &:focus {
+                border: 1px solid #80bdff;
+            }
+        }
+
+        /* 編集操作ボタンの配置 */
+        .tag-edit-buttons {
+            display: flex; /* ボタンを横並びにする */
+            justify-content: flex-end; /* ボタンを右寄せにする */
+            gap: 6px;
+
+            /* キャンセルボタン */
+            .tag-edit-cancel {
+                padding: 4px 10px;
+                font-size: 12px;
+                color: #555;
+                background-color: #e5e5e5;
+                border: none; /* 枠線を消す */
+                border-radius: 5px; /* 角を丸く */
+            }
+
+            /* 保存ボタン */
+            .tag-edit-save {
+                padding: 4px 10px;
+                font-size: 12px;
+                color: #fff;
+                background-color: #4c9be8;
+                border: none; /* 枠線を消す */
+                border-radius: 5px;/* 角を丸く */
+            }
+        }
+    }
+}
+
+
+    /* #endregion */
 
 
