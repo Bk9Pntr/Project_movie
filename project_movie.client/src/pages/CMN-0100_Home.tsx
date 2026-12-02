@@ -9,13 +9,17 @@ import "./CMN-0100_Home.css";
 // 画面遷移用のProps
 type Props = {
     onNavigate: () => void;
+    onNavigate2: () => void;
 };
 
-function CMN0100Home({ onNavigate }: Props) {
+function CMN0100Home({ onNavigate, onNavigate2 }: Props) {
     return (
         <div>
             <h1>鑑賞レポート</h1>
             <h2>あなたの映画記録を振り返る</h2>
+
+            {/* 検索ボタン仮置き */}
+            <button type="button" className="btn btn-outline-primary movie-btn" onClick={onNavigate2}></button>
 
             <div className="container">
                 <div className="container-box">                    
