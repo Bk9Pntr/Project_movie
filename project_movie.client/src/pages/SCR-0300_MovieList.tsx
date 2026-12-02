@@ -70,148 +70,461 @@ function SCR0300MovieList({ onBack, onNavigate }: Props) {
 
             {/* 映画一覧 */}
             <div className="movie-list-container">
-                <div className="movie-list">
-                    <div className="movie-item">
+                {selectedFilter === "all" ? (
+                    // すべて表示
+                    <>
+                        <div className="movie-list">
+                            <div className="movie-item">
 
-                        {/* 映画画像 */}
-                        <div className="movie-image"></div>
+                                {/* 映画画像 */}
+                                <div className="movie-image"></div>
 
-                        {/* 映画情報 */}
-                        <div className="movie-info">
-                            {/* 作品タイトルとアイコンボタン */}
-                            <div className="movie-info-header">
-                                <span>作品タイトル</span>
-                                <div className="movie-info-buttons">
-                                    {/* お気に入りボタン */}
-                                    <div className="favorite-btn">
-                                        <button
-                                            type="button"
-                                            className={`btn ${isFavorite ? "active" : ""}`}
-                                            onClick={() => setIsFavorite(!isFavorite)}
-                                        >
-                                            <i className="bi bi-bookmark-fill"></i>
-                                        </button>
+                                {/* 映画情報 */}
+                                <div className="movie-info">
+                                    {/* 作品タイトルとアイコンボタン */}
+                                    <div className="movie-info-header">
+                                        <span>作品タイトル</span>
+                                        <div className="movie-info-buttons">
+                                            {/* お気に入りボタン */}
+                                            <div className="favorite-btn">
+                                                <button
+                                                    type="button"
+                                                    className={`btn ${isFavorite ? "active" : ""}`}
+                                                    onClick={() => setIsFavorite(!isFavorite)}
+                                                >
+                                                    <i className="bi bi-bookmark-fill"></i>
+                                                </button>
+                                            </div>
+                                            <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                <i className="bi bi-brush"></i>
+                                            </button>
+                                        </div>
                                     </div>
-                                    <button type="button" className="btn brush-btn" onClick={onNavigate}>
-                                        <i className="bi bi-brush"></i>
-                                    </button>
+
+                                    {/* 映画の説明情報 */}
+                                    <div className="movie-info-description">
+                                        <span>公開年数：2026</span>
+                                        <span>上映時間：120分</span>
+                                        <span>☆<span className="rating">4.0</span>/5.0</span>
+                                    </div>
+
+                                    {/* 区切り線 */}
+                                    <hr />
+
+                                    {/* タグ一覧 */}
+                                    <div className="movie-info-tags">
+                                        <span>#タグ1</span>
+                                        <span>#タグ2</span>
+                                    </div>
+
+                                    {/* あらすじテキスト */}
+                                    <div className="movie-info-text">
+                                        テキスト
+                                    </div>
+
+                                    {/* 削除ボタン */}
+                                    <div className="movie-info-del">
+                                        <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="movie-item">
+                                {/* 映画画像 */}
+                                <div className="movie-image"></div>
+
+                                {/* 映画情報 */}
+                                <div className="movie-info">
+                                    {/* 作品タイトルとアイコンボタン */}
+                                    <div className="movie-info-header">
+                                        <span>作品タイトル</span>
+                                        <div className="movie-info-buttons">
+                                            {/* お気に入りボタン */}
+                                            <div className="favorite-btn">
+                                                <button
+                                                    type="button"
+                                                    className={`btn ${isFavorite ? "active" : ""}`}
+                                                    onClick={() => setIsFavorite(!isFavorite)}
+                                                >
+                                                    <i className="bi bi-bookmark-fill"></i>
+                                                </button>
+                                            </div>
+                                            <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                <i className="bi bi-brush"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    {/* 映画の説明情報 */}
+                                    <div className="movie-info-description">
+                                        <span>公開年数：2026</span>
+                                        <span>上映時間：120分</span>
+                                        <span>☆<span className="rating">4.0</span>/5.0</span>
+                                    </div>
+
+                                    {/* 区切り線 */}
+                                    <hr />
+
+                                    {/* タグ一覧 */}
+                                    <div className="movie-info-tags">
+                                        <span>#タグ1</span>
+                                        <span>#タグ2</span>
+                                    </div>
+
+                                    {/* あらすじテキスト */}
+                                    <div className="movie-info-text">
+                                        テキスト
+                                    </div>
+
+                                    {/* 削除ボタン */}
+                                    <div className="movie-info-del">
+                                        <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* 映画の説明情報 */}
-                            <div className="movie-info-description">
-                                <span>公開年数：2026</span>
-                                <span>上映時間：120分</span>
-                                <span>☆<span className="rating">4.0</span>/5.0</span>
-                            </div>
+                            <div className="movie-item">
+                                {/* 映画画像 */}
+                                <div className="movie-image"></div>
 
-                            {/* 区切り線 */}
-                            <hr />
+                                {/* 映画情報 */}
+                                <div className="movie-info">
+                                    {/* 作品タイトルとアイコンボタン */}
+                                    <div className="movie-info-header">
+                                        <span>作品タイトル</span>
+                                        <div className="movie-info-buttons">
+                                            {/* お気に入りボタン */}
+                                            <div className="favorite-btn">
+                                                <button
+                                                    type="button"
+                                                    className={`btn ${isFavorite ? "active" : ""}`}
+                                                    onClick={() => setIsFavorite(!isFavorite)}
+                                                >
+                                                    <i className="bi bi-bookmark-fill"></i>
+                                                </button>
+                                            </div>
+                                            <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                <i className="bi bi-brush"></i>
+                                            </button>
+                                        </div>
+                                    </div>
 
-                            {/* タグ一覧 */}
-                            <div className="movie-info-tags">
-                                <span>#タグ1</span>
-                                <span>#タグ2</span>
-                            </div>
+                                    {/* 映画の説明情報 */}
+                                    <div className="movie-info-description">
+                                        <span>公開年数：2026</span>
+                                        <span>上映時間：120分</span>
+                                        <span>☆<span className="rating">4.0</span>/5.0</span>
+                                    </div>
 
-                            {/* あらすじテキスト */}
-                            <div className="movie-info-text">
-                                テキスト
-                            </div>
+                                    {/* 区切り線 */}
+                                    <hr />
 
-                            {/* 削除ボタン */}
-                            <div className="movie-info-del">
-                                <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="movie-item">
-                        {/* 映画画像 */}
-                        <div className="movie-image"></div>
+                                    {/* タグ一覧 */}
+                                    <div className="movie-info-tags">
+                                        <span>#タグ1</span>
+                                        <span>#タグ2</span>
+                                    </div>
 
-                        {/* 映画情報 */}
-                        <div className="movie-info">
-                            {/* 作品タイトルとアイコンボタン */}
-                            <div className="movie-info-header">
-                                <span>作品タイトル</span>
-                                <div className="movie-info-buttons">
-                                    <button type="button" className="btn"><i className="bi bi-bookmark-fill"></i></button>
-                                    <button type="button" className="btn"><i className="bi bi-brush"></i></button>
+                                    {/* あらすじテキスト */}
+                                    <div className="movie-info-text">
+                                        テキスト
+                                    </div>
+
+                                    {/* 削除ボタン */}
+                                    <div className="movie-info-del">
+                                        <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* 映画の説明情報 */}
-                            <div className="movie-info-description">
-                                <span>公開年数：2026</span>
-                                <span>上映時間：120分</span>
-                                <span>☆<span className="rating">4.0</span>/5.0</span>
-                            </div>
-
-                            {/* 区切り線 */}
-                            <hr />
-
-                            {/* タグ一覧 */}
-                            <div className="movie-info-tags">
-                                <span>#タグ1</span>
-                                <span>#タグ2</span>
-                            </div>
-
-                            {/* あらすじテキスト */}
-                            <div className="movie-info-text">
-                                テキスト
-                            </div>
-
-                            {/* 削除ボタン */}
-                            <div className="movie-info-del">
-                                <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
-                            </div>
                         </div>
-                    </div>
+                    </>
+                ) : selectedFilter === "favorite" ? (
+                    // お気に入り
+                    <>
+                            <div className="movie-list">
+                                <div className="movie-item">
 
-                    <div className="movie-item">
-                        {/* 映画画像 */}
-                        <div className="movie-image"></div>
+                                    {/* 映画画像 */}
+                                    <div className="movie-image"></div>
 
-                        {/* 映画情報 */}
-                        <div className="movie-info">
-                            {/* 作品タイトルとアイコンボタン */}
-                            <div className="movie-info-header">
-                                <span>作品タイトル</span>
-                                <div className="movie-info-buttons">
-                                    <button type="button" className="btn"><i className="bi bi-bookmark-fill"></i></button>
-                                    <button type="button" className="btn"><i className="bi bi-brush"></i></button>
+                                    {/* 映画情報 */}
+                                    <div className="movie-info">
+                                        {/* 作品タイトルとアイコンボタン */}
+                                        <div className="movie-info-header">
+                                            <span>作品タイトル</span>
+                                            <div className="movie-info-buttons">
+                                                {/* お気に入りボタン */}
+                                                <div className="favorite-btn">
+                                                    <button
+                                                        type="button"
+                                                        className={`btn ${isFavorite ? "active" : ""}`}
+                                                        onClick={() => setIsFavorite(!isFavorite)}
+                                                    >
+                                                        <i className="bi bi-bookmark-fill"></i>
+                                                    </button>
+                                                </div>
+                                                <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                    <i className="bi bi-brush"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* 映画の説明情報 */}
+                                        <div className="movie-info-description">
+                                            <span>公開年数：2026</span>
+                                            <span>上映時間：120分</span>
+                                            <span>☆<span className="rating">4.0</span>/5.0</span>
+                                        </div>
+
+                                        {/* 区切り線 */}
+                                        <hr />
+
+                                        {/* タグ一覧 */}
+                                        <div className="movie-info-tags">
+                                            <span>#タグ1</span>
+                                            <span>#タグ2</span>
+                                        </div>
+
+                                        {/* あらすじテキスト */}
+                                        <div className="movie-info-text">
+                                            テキスト
+                                        </div>
+
+                                        {/* 削除ボタン */}
+                                        <div className="movie-info-del">
+                                            <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                        </div>
+                                    </div>
                                 </div>
+                                <div className="movie-item">
+                                    {/* 映画画像 */}
+                                    <div className="movie-image"></div>
+
+                                    {/* 映画情報 */}
+                                    <div className="movie-info">
+                                        {/* 作品タイトルとアイコンボタン */}
+                                        <div className="movie-info-header">
+                                            <span>作品タイトル</span>
+                                            <div className="movie-info-buttons">
+                                                {/* お気に入りボタン */}
+                                                <div className="favorite-btn">
+                                                    <button
+                                                        type="button"
+                                                        className={`btn ${isFavorite ? "active" : ""}`}
+                                                        onClick={() => setIsFavorite(!isFavorite)}
+                                                    >
+                                                        <i className="bi bi-bookmark-fill"></i>
+                                                    </button>
+                                                </div>
+                                                <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                    <i className="bi bi-brush"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* 映画の説明情報 */}
+                                        <div className="movie-info-description">
+                                            <span>公開年数：2026</span>
+                                            <span>上映時間：120分</span>
+                                            <span>☆<span className="rating">4.0</span>/5.0</span>
+                                        </div>
+
+                                        {/* 区切り線 */}
+                                        <hr />
+
+                                        {/* タグ一覧 */}
+                                        <div className="movie-info-tags">
+                                            <span>#タグ1</span>
+                                            <span>#タグ2</span>
+                                        </div>
+
+                                        {/* あらすじテキスト */}
+                                        <div className="movie-info-text">
+                                            テキスト
+                                        </div>
+
+                                        {/* 削除ボタン */}
+                                        <div className="movie-info-del">
+                                            <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="movie-item">
+                                    {/* 映画画像 */}
+                                    <div className="movie-image"></div>
+
+                                    {/* 映画情報 */}
+                                    <div className="movie-info">
+                                        {/* 作品タイトルとアイコンボタン */}
+                                        <div className="movie-info-header">
+                                            <span>作品タイトル</span>
+                                            <div className="movie-info-buttons">
+                                                {/* お気に入りボタン */}
+                                                <div className="favorite-btn">
+                                                    <button
+                                                        type="button"
+                                                        className={`btn ${isFavorite ? "active" : ""}`}
+                                                        onClick={() => setIsFavorite(!isFavorite)}
+                                                    >
+                                                        <i className="bi bi-bookmark-fill"></i>
+                                                    </button>
+                                                </div>
+                                                <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                    <i className="bi bi-brush"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* 映画の説明情報 */}
+                                        <div className="movie-info-description">
+                                            <span>公開年数：2026</span>
+                                            <span>上映時間：120分</span>
+                                            <span>☆<span className="rating">4.0</span>/5.0</span>
+                                        </div>
+
+                                        {/* 区切り線 */}
+                                        <hr />
+
+                                        {/* タグ一覧 */}
+                                        <div className="movie-info-tags">
+                                            <span>#タグ1</span>
+                                            <span>#タグ2</span>
+                                        </div>
+
+                                        {/* あらすじテキスト */}
+                                        <div className="movie-info-text">
+                                            テキスト
+                                        </div>
+
+                                        {/* 削除ボタン */}
+                                        <div className="movie-info-del">
+                                            <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
+                    </>
+                ) : (
+                    // 気になる映画
+                    <>
+                                <div className="movie-list">
+                                    <div className="movie-item">
 
-                            {/* 映画の説明情報 */}
-                            <div className="movie-info-description">
-                                <span>公開年数：2026</span>
-                                <span>上映時間：120分</span>
-                                <span>☆<span className="rating">4.0</span>/5.0</span>
-                            </div>
+                                        {/* 映画画像 */}
+                                        <div className="movie-image"></div>
 
-                            {/* 区切り線 */}
-                            <hr />
+                                        {/* 映画情報 */}
+                                        <div className="movie-info">
+                                            {/* 作品タイトルとアイコンボタン */}
+                                            <div className="movie-info-header">
+                                                <span>作品タイトル</span>
+                                                <div className="movie-info-buttons">
+                                                    <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                        <i className="bi bi-brush"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
 
-                            {/* タグ一覧 */}
-                            <div className="movie-info-tags">
-                                <span>#タグ1</span>
-                                <span>#タグ2</span>
-                            </div>
+                                            {/* 映画の説明情報 */}
+                                            <div className="movie-info-description">
+                                                <span>公開年数：2026</span>
+                                                <span>上映時間：120分</span>
+                                            </div>
 
-                            {/* あらすじテキスト */}
-                            <div className="movie-info-text">
-                                テキスト
-                            </div>
+                                            {/* 区切り線 */}
+                                            <hr />
 
-                            {/* 削除ボタン */}
-                            <div className="movie-info-del">
-                                <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
-                            </div>
-                        </div>
-                    </div>
+                                            {/* あらすじテキスト */}
+                                            <div className="movie-info-text">
+                                                テキスト
+                                            </div>
 
-                </div>
+                                            {/* 削除ボタン */}
+                                            <div className="movie-info-del">
+                                                <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="movie-item">
+                                        {/* 映画画像 */}
+                                        <div className="movie-image"></div>
+
+                                        {/* 映画情報 */}
+                                        <div className="movie-info">
+                                            {/* 作品タイトルとアイコンボタン */}
+                                            <div className="movie-info-header">
+                                                <span>作品タイトル</span>
+                                                <div className="movie-info-buttons">                                                    
+                                                    <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                        <i className="bi bi-brush"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* 映画の説明情報 */}
+                                            <div className="movie-info-description">
+                                                <span>公開年数：2026</span>
+                                                <span>上映時間：120分</span>
+                                            </div>
+
+                                            {/* 区切り線 */}
+                                            <hr />
+
+                                            {/* あらすじテキスト */}
+                                            <div className="movie-info-text">
+                                                テキスト
+                                            </div>
+
+                                            {/* 削除ボタン */}
+                                            <div className="movie-info-del">
+                                                <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="movie-item">
+                                        {/* 映画画像 */}
+                                        <div className="movie-image"></div>
+
+                                        {/* 映画情報 */}
+                                        <div className="movie-info">
+                                            {/* 作品タイトルとアイコンボタン */}
+                                            <div className="movie-info-header">
+                                                <span>作品タイトル</span>
+                                                <div className="movie-info-buttons">                                                    
+                                                    <button type="button" className="btn brush-btn" onClick={onNavigate}>
+                                                        <i className="bi bi-brush"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* 映画の説明情報 */}
+                                            <div className="movie-info-description">
+                                                <span>公開年数：2026</span>
+                                                <span>上映時間：120分</span>
+                                            </div>
+
+                                            {/* 区切り線 */}
+                                            <hr />
+
+                                            {/* あらすじテキスト */}
+                                            <div className="movie-info-text">
+                                                テキスト
+                                            </div>
+
+                                            {/* 削除ボタン */}
+                                            <div className="movie-info-del">
+                                                <button type="button" className="btn"><i className="bi bi-trash-fill"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                    </>
+                )}
+
 
             </div>
 
