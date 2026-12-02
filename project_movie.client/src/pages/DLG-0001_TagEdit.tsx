@@ -14,21 +14,10 @@ type Props = {
     onClose: () => void; // モーダルを閉じる際に実行する関数
 };
 
-type EditingTag = {
-    category: string;
-    name: string;
-};
-
 function DLG0001TagEdit({ show, onClose }: Props) {
 
-    // 非表示の場合は何も表示しない
-    if (!show) {
-        return null;
-    }
-
     // 表示切替の選択状態
-    const [selectedFilter, setSelectedFilter] = useState("tag-edit"); // tag-edit：タグ編集
-
+    const [selectedFilter, setSelectedFilter] = useState("tag-edit");
 
     // #region　タグ編集用の初期設定＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 
@@ -42,7 +31,14 @@ function DLG0001TagEdit({ show, onClose }: Props) {
     // 現在選択されているカテゴリを管理するためのState
     const [selectedCategory, setSelectedCategory] = useState("ジャンル");
 
-    // 編集中のタグ名を管理するためのState
+    // ☆修正：タグ・カテゴリ共通の編集対象を管理するためのState
+    const [editingItem, setEditingItem] = useState<{
+        type: "tag" | "category";
+        category?: string;
+        name: string;
+    } | null>(null);
+
+    // ☆修正：編集中の名前を管理するためのState
     const [editingValue, setEditingValue] = useState("");
 
     // 現在のカテゴリに対応するタグを取得する
@@ -50,79 +46,201 @@ function DLG0001TagEdit({ show, onClose }: Props) {
 
     // #endregion
 
-    // #region　タグ編集＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+    // #region　タグ・カテゴリ編集＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 
-    // 現在編集中のタグを管理するためのState
-    const [editingTag, setEditingTag] = useState<{
-        category: string;
-        name: string;
-    } | null>(null);
-    
+    // ☆修正：タグ・カテゴリ共通の編集開始処理
+    const handleEditStart = (
+        type: "tag" | "category",
+        name: string,
+        category?: string
+    ) => {
 
-    // タグの編集開始処理
-    const handleEditStart = (tag: string) => {
-
-        // 編集対象のカテゴリとタグ名を設定する
-        setEditingTag({
-            category: selectedCategory,
-            name: tag
+        // 編集対象を設定する
+        setEditingItem({
+            type,
+            category,
+            name
         });
 
-        // 入力欄に現在のタグ名を設定する
-        setEditingValue(tag);
+        // 入力欄に現在の名前を設定する
+        setEditingValue(name);
     };
 
-    // タグの編集キャンセル処理
+    // ☆修正：タグ・カテゴリ共通の編集キャンセル処理
     const handleEditCancel = () => {
 
         // 編集状態を解除する
-        setEditingTag(null);
+        setEditingItem(null);
 
         // 入力値を初期化する
         setEditingValue("");
     };
+
     // #endregion
 
-    // #region　タグを保存＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+    // #region　タグ・カテゴリを保存＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 
-    // タグの編集保存処理
+    // ☆修正：タグ・カテゴリ共通の編集保存処理
     const handleEditSave = () => {
 
-        // 入力されたタグ名の前後の空白を削除する
-        const newTagName = editingValue.trim();
+        // 入力された名前の前後の空白を削除する
+        const newName = editingValue.trim();
 
         // 空文字の場合は保存しない
-        if (!newTagName || !editingTag) {
+        if (!newName || !editingItem) {
             return;
         }
 
-        // 同じカテゴリ内に同名タグが存在するか確認する
-        const isDuplicate = (tagOptions[editingTag.category] ?? []).some(
-            (tag) => tag === newTagName && tag !== editingTag.name
-        );
+        // ☆修正：タグ編集の場合
+        if (editingItem.type === "tag") {
 
-        // 重複している場合はメッセージを表示して保存しない
-        if (isDuplicate) {
-            alert("同じ名前のタグが既に登録されています。");
-            return;
+            const category = editingItem.category!;
+
+            // 同じカテゴリ内に同名タグが存在するか確認する
+            const isDuplicate = (tagOptions[category] ?? []).some(
+                (tag) => tag === newName && tag !== editingItem.name
+            );
+
+            // 重複している場合はメッセージを表示して保存しない
+            if (isDuplicate) {
+                alert("同じ名前のタグが既に登録されています。");
+                return;
+            }
+
+            // タグ一覧のタグ名を更新する
+            setTagOptions((prev) => ({
+                ...prev,
+                [category]: prev[category].map(
+                    (tag) => tag === editingItem.name ? newName : tag
+                )
+            }));
         }
 
-        // タグ一覧のタグ名を更新する
-        setTagOptions((prev) => ({
-            ...prev,
-            [editingTag.category]: prev[editingTag.category].map(
-                (tag) => tag === editingTag.name ? newTagName : tag
-            )
-        }));
+        // ☆修正：カテゴリ編集の場合
+        else if (editingItem.type === "category") {
+
+            // 同じ名前のカテゴリが既に存在するか確認する
+            const isDuplicate =
+                newName !== editingItem.name &&
+                Object.keys(tagOptions).includes(newName);
+
+            // 重複している場合はメッセージを表示して保存しない
+            if (isDuplicate) {
+                alert("同じ名前のカテゴリが既に登録されています。");
+                return;
+            }
+
+            // カテゴリ名を更新する
+            setTagOptions((prev) => {
+                const updated: { [key: string]: string[] } = {};
+
+                Object.entries(prev).forEach(([category, tags]) => {
+                    updated[category === editingItem.name ? newName : category] = tags;
+                });
+
+                return updated;
+            });
+
+            // 選択中のカテゴリ名も更新する
+            if (selectedCategory === editingItem.name) {
+                setSelectedCategory(newName);
+            }
+        }
 
         // 編集状態を解除する
-        setEditingTag(null);
-
-        // 入力値を初期化する
-        setEditingValue("");
+        handleEditCancel();
     };
 
     // #endregion
+
+    // タグ・カテゴリー共通の表示・編集処理
+    const renderEditItem = (
+        type: "tag" | "category", // 第1引数：編集対象の種類（タグ or カテゴリー）
+        item: string, // 第2引数：タグ名またはカテゴリー名
+        category?: string // 第3引数：所属カテゴリー名（省略可能）
+    ) => {
+
+        // 現在表示している項目が編集中か判定する
+        const isEditing =
+            editingItem?.type === type &&
+            editingItem?.name === item &&
+            (type === "category" || editingItem?.category === category);
+
+        return (
+            // タグごとの表示領域
+            <div
+                key={`${type}-${category ?? ""}-${item}`}
+                className="tagedit-item-container"
+            >
+                {isEditing ? (
+
+                    // 編集中の場合は入力欄とボタンを表示する
+                    <div className="tag-edit-inline">
+
+                        {/* タグ名の入力欄 */}
+                        <input
+                            type="text"
+                            className="tag-edit-input"
+                            value={editingValue}
+                            autoFocus
+                            onChange={(e) => setEditingValue(e.target.value)}
+                            onKeyDown={(e) => {
+                                // Enterキーで保存
+                                if (e.key === "Enter") {
+                                    handleEditSave();
+                                }
+
+                                // Escapeキーでキャンセル
+                                if (e.key === "Escape") {
+                                    handleEditCancel();
+                                }
+                            }}
+                        />
+
+                        {/* 編集操作ボタン */}
+                        <div className="tag-edit-buttons">
+
+                            {/* キャンセルボタン */}
+                            <button
+                                type="button"
+                                className="tag-edit-cancel"
+                                onClick={handleEditCancel}
+                            >
+                                キャンセル
+                            </button>
+
+                            {/* 保存ボタン */}
+                            <button
+                                type="button"
+                                className="tag-edit-save"
+                                onClick={handleEditSave}
+                            >
+                                保存
+                            </button>
+
+                        </div>
+                    </div>
+
+                ) : (
+
+                    // 通常表示のタグをクリックすると編集を開始する
+                    <button
+                        type="button"
+                        className="record-tag-option"
+                        onClick={() => handleEditStart(type, item, category)}
+                    >
+                        {item}
+                    </button>
+                )}
+            </div>
+        );
+    };
+
+    // ☆修正：useStateより後に非表示判定を配置
+    // 非表示の場合は何も表示しない
+    if (!show) {
+        return null;
+    }
 
     return (
         <>
@@ -130,147 +248,119 @@ function DLG0001TagEdit({ show, onClose }: Props) {
             <div className="modal-backdrop fade show"></div>
 
             {/* モーダル */}
-            <div className="modal fade show d-block" tabIndex={-1} role="dialog" aria-modal="true" >
+            <div className="modal fade show d-block" tabIndex={-1} role="dialog" aria-modal="true">
                 <div className="modal-dialog modal-dialog-centered">
                     <div className="modal-content">
 
                         {/* ヘッダー */}
                         <div className="modal-header">
                             <h5 className="modal-title">タグ・カテゴリの編集</h5>
-                            <button type="button" className="btn-close" onClick={onClose} aria-label="閉じる" ></button>
+                            <button type="button" className="btn-close" onClick={onClose} aria-label="閉じる"></button>
                         </div>
 
                         {/* ボディ */}
                         <div className="modal-body">
+
                             {/* 表示切替 */}
                             <div className="btn-group" role="group" aria-label="映画表示切替">
+
                                 {/* 選択されているボタンだけにactiveクラスを付与 */}
-                                <button type="button"
+                                <button
+                                    type="button"
                                     className={`btn ${selectedFilter === "tag-edit" ? "active" : ""}`}
-                                    onClick={() => setSelectedFilter("tag-edit")}>タグ編集
+                                    onClick={() => {
+                                        setSelectedFilter("tag-edit");
+                                        handleEditCancel();
+                                    }}
+                                >
+                                    タグ編集
                                 </button>
-                                <button type="button"
+
+                                <button
+                                    type="button"
                                     className={`btn ${selectedFilter === "category-edit" ? "active" : ""}`}
-                                    onClick={() => setSelectedFilter("category-edit")}>カテゴリ編集
+                                    onClick={() => {
+                                        setSelectedFilter("category-edit");
+                                        handleEditCancel();
+                                    }}
+                                >
+                                    カテゴリ編集
                                 </button>
+
                             </div>
 
-                            {/* カテゴリコンボボックス */}
-                            <div className="saved-category">
-                                <span>登録済みカテゴリ</span>
-                                <div className="d-flex gap-3 w-100 sort-container">
-                                    <div className="col">
-                                        <select
-                                            className="form-select"
+                            {/* ☆修正：選択されたボタンによって表示内容を切り替える */}
+                            {selectedFilter === "tag-edit" ? (
 
-                                            // 現在選択されているカテゴリ名を表示
-                                            value={selectedCategory}
+                                // タグ編集画面
+                                <>
+                                    {/* カテゴリコンボボックス */}
+                                    <div className="saved-category">
+                                        <span>登録済みカテゴリ</span>
+                                        <div className="d-flex gap-3 w-100 sort-container">
+                                            <div className="col">
+                                                <select
+                                                    className="form-select"
 
-                                            // カテゴリが変更されたらselectedCategoryを更新
-                                            onChange={(e) =>
-                                                setSelectedCategory(e.target.value)
-                                            }
-                                        >
-                                            {/* プルダウンの中に表示する選択肢を作成 */}
-                                            {Object.keys(tagOptions).map((category) => (
-                                                <option key={category} value={category}>
-                                                    {category}
-                                                </option>
-                                            ))}
-                                        </select>
+                                                    // 現在選択されているカテゴリ名を表示
+                                                    value={selectedCategory}
 
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* 登録済みタグ */}
-
-                            <div className="saved-tag">
-                                <span>登録済みタグ</span>
-
-                                <div className="record-tags-list">
-                                    <div className="record-tags-list-inner">
-                                        {availableTags.map((tag) => {
-
-                                            // 現在表示しているタグが編集中か判定する
-                                            const isEditing =
-                                                editingTag?.category === selectedCategory &&
-                                                editingTag?.name === tag;
-
-                                            return (
-                                                // タグごとの表示領域
-                                                <div
-                                                    key={`${selectedCategory}-${tag}`}
-                                                    className="tagedit-item-container"
+                                                    // カテゴリが変更されたらselectedCategoryを更新
+                                                    onChange={(e) => {
+                                                        setSelectedCategory(e.target.value);
+                                                        handleEditCancel();
+                                                    }}
                                                 >
-                                                    {isEditing ? (
-
-                                                        // 編集中の場合は入力欄とボタンを表示する
-                                                        <div className="tag-edit-inline">
-
-                                                            {/* タグ名の入力欄 */}
-                                                            <input
-                                                                type="text"
-                                                                className="tag-edit-input"
-                                                                value={editingValue}
-                                                                autoFocus
-                                                                onChange={(e) =>
-                                                                    setEditingValue(e.target.value)
-                                                                }
-                                                                onKeyDown={(e) => {
-                                                                    // Enterキーで保存
-                                                                    if (e.key === "Enter") {
-                                                                        handleEditSave();
-                                                                    }
-
-                                                                    // Escapeキーでキャンセル
-                                                                    if (e.key === "Escape") {
-                                                                        handleEditCancel();
-                                                                    }
-                                                                }}
-                                                            />
-
-                                                            {/* 編集操作ボタン */}
-                                                            <div className="tag-edit-buttons">
-
-                                                                {/* キャンセルボタン */}
-                                                                <button
-                                                                    type="button"
-                                                                    className="tag-edit-cancel"
-                                                                    onClick={handleEditCancel}
-                                                                >
-                                                                    キャンセル
-                                                                </button>
-
-                                                                {/* 保存ボタン */}
-                                                                <button
-                                                                    type="button"
-                                                                    className="tag-edit-save"
-                                                                    onClick={handleEditSave}
-                                                                >
-                                                                    保存
-                                                                </button>
-
-                                                            </div>
-                                                        </div>
-
-                                                    ) : (
-
-                                                        // 通常表示のタグをクリックすると編集を開始する
-                                                        <button
-                                                            type="button"
-                                                            className="record-tag-option"
-                                                            onClick={() => handleEditStart(tag)}
-                                                        >
-                                                            {tag}
-                                                        </button>
-                                                    )}
-                                                </div>
-                                            );
-                                        })}
+                                                    {/* プルダウンの中に表示する選択肢を作成 */}
+                                                    {Object.keys(tagOptions).map((category) => (
+                                                        <option key={category} value={category}>
+                                                            {category}
+                                                        </option>
+                                                    ))}
+                                                </select>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
-                            </div>
+
+                                    {/* 登録済みタグ */}
+                                    <div className="saved-tag">
+                                        <span>登録済みタグ</span>
+
+                                        <div className="record-tags-list">
+                                            <div className="record-tags-list-inner">
+
+                                                {/* ☆修正：共通のインライン編集表示を使用 */}
+                                                {availableTags.map((tag) =>
+                                                    renderEditItem("tag", tag, selectedCategory)
+                                                )}
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </>
+
+                            ) : (
+
+                                // カテゴリ編集画面
+                                <>
+                                    {/* 登録済みカテゴリ */}
+                                    <div className="saved-category">
+                                        <span>登録済みカテゴリ</span>
+
+                                        <div className="record-tags-list">
+                                            <div className="record-tags-list-inner">
+
+                                                {/* ☆修正：カテゴリ一覧にも共通のインライン編集表示を使用 */}
+                                                {Object.keys(tagOptions).map((category) =>
+                                                    renderEditItem("category", category)
+                                                )}
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </>
+
+                            )}
 
                         </div>
 
