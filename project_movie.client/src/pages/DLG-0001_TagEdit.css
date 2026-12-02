@@ -134,7 +134,33 @@
         }
     }
 }
+.record-add-item {
+    display: flex; /* テキストボックスとボタンを横並びにする */
+    align-items: center; /* 縦方向の中央に揃える */
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px; /* 角を丸く */
 
+
+    .record-add-input {
+        flex: 1; /* 残りの横幅いっぱいに広げる */
+        height: 38px;
+        padding: 5px 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px; /* 角を丸く */
+    }
+
+    .record-add-button {
+        height: 38px;
+        padding: 0 20px;
+        border: none;
+        border-radius: 5px; /* 角を丸く */
+        background-color: #0d6efd;
+        color: white;
+    }
+}
 
     /* #endregion */
 

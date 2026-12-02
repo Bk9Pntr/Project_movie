@@ -8,6 +8,7 @@
 import { useState } from "react"; // ボタンの選択状態管理
 import "./DLG-0001_TagEdit.css";
 
+
 // モーダルダイアログを表示
 type Props = {
     show: boolean; // true：モーダルを表示、false：モーダルを非表示
@@ -16,10 +17,11 @@ type Props = {
 
 function DLG0001TagEdit({ show, onClose }: Props) {
 
+
+    // #region　初期設定・State定義＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
     // 表示切替の選択状態
     const [selectedFilter, setSelectedFilter] = useState("tag-edit");
-
-    // #region　タグ編集用の初期設定＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 
     // タグの選択肢をあらかじめ用意する
     const [tagOptions, setTagOptions] = useState<{ [key: string]: string[] }>({
@@ -31,14 +33,14 @@ function DLG0001TagEdit({ show, onClose }: Props) {
     // 現在選択されているカテゴリを管理するためのState
     const [selectedCategory, setSelectedCategory] = useState("ジャンル");
 
-    // ☆修正：タグ・カテゴリ共通の編集対象を管理するためのState
+    // タグ・カテゴリ共通の編集対象を管理するためのState
     const [editingItem, setEditingItem] = useState<{
         type: "tag" | "category";
         category?: string;
         name: string;
     } | null>(null);
 
-    // ☆修正：編集中の名前を管理するためのState
+    // 編集中の名前を管理するためのState
     const [editingValue, setEditingValue] = useState("");
 
     // 現在のカテゴリに対応するタグを取得する
@@ -46,9 +48,16 @@ function DLG0001TagEdit({ show, onClose }: Props) {
 
     // #endregion
 
-    // #region　タグ・カテゴリ編集＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 
-    // ☆修正：タグ・カテゴリ共通の編集開始処理
+    // #region　編集の開始・状態クリア＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
+    // 編集状態の解除処理
+    const resetEditState = () => {
+        setEditingItem(null);
+        setEditingValue("");
+    };
+
+    // タグ・カテゴリ共通の編集開始処理
     const handleEditStart = (
         type: "tag" | "category",
         name: string,
@@ -66,32 +75,89 @@ function DLG0001TagEdit({ show, onClose }: Props) {
         setEditingValue(name);
     };
 
-    // ☆修正：タグ・カテゴリ共通の編集キャンセル処理
+    // #endregion
+
+
+    // #region　編集のキャンセル・モーダル終了＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
+    // 編集キャンセル処理
     const handleEditCancel = () => {
 
-        // 編集状態を解除する
-        setEditingItem(null);
+        // 編集中の場合
+        if (editingItem !== null) {
 
-        // 入力値を初期化する
-        setEditingValue("");
+            // 編集開始時の名前と現在の入力値を比較
+            const hasChanges = editingValue !== editingItem.name;
+
+            // 変更がある場合のみ確認メッセージを表示
+            if (hasChanges) {
+
+                const result = window.confirm(
+                    "編集中の内容は保存されていません。\n編集内容を破棄しますか？"
+                );
+
+                // キャンセルが選択された場合
+                if (!result) {
+                    return false;
+                }
+            }
+        }
+        // 編集状態を解除する
+        resetEditState();
+
+        return true;
+    };
+
+    // 別のタグ・カテゴリを選択した際の処理
+    const handleEditSwitch = (
+        type: "tag" | "category",
+        name: string,
+        category?: string
+    ) => {
+
+        // 現在の編集をキャンセルできなければ切り替えない
+        if (!handleEditCancel()) {
+            return;
+        }
+
+        // 選択したタグ・カテゴリの編集を開始する
+        handleEditStart(type, name, category);
+    };
+
+    // モーダルを閉じる処理
+    const handleModalClose = () => {
+
+        // 編集キャンセルが完了しなければ閉じない
+        if (!handleEditCancel()) {
+            return;
+        }
+
+        onClose();
     };
 
     // #endregion
 
-    // #region　タグ・カテゴリを保存＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
 
-    // ☆修正：タグ・カテゴリ共通の編集保存処理
+    // #region　編集内容の保存＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
+    // タグ・カテゴリ共通の編集保存処理
     const handleEditSave = () => {
 
         // 入力された名前の前後の空白を削除する
         const newName = editingValue.trim();
 
-        // 空文字の場合は保存しない
-        if (!newName || !editingItem) {
+        // 空文字の場合はメッセージを表示して保存しない
+        if (!newName) {
+            alert("タグ・カテゴリ名を入力してください。");
             return;
         }
 
-        // ☆修正：タグ編集の場合
+        // 編集対象が存在しない場合は保存処理を終了する
+        if (!editingItem) {
+            return;
+        }
+
+        // タグ編集の場合
         if (editingItem.type === "tag") {
 
             const category = editingItem.category!;
@@ -116,7 +182,7 @@ function DLG0001TagEdit({ show, onClose }: Props) {
             }));
         }
 
-        // ☆修正：カテゴリ編集の場合
+        // カテゴリ編集の場合
         else if (editingItem.type === "category") {
 
             // 同じ名前のカテゴリが既に存在するか確認する
@@ -148,12 +214,15 @@ function DLG0001TagEdit({ show, onClose }: Props) {
         }
 
         // 編集状態を解除する
-        handleEditCancel();
+        resetEditState();
     };
 
     // #endregion
 
-    // タグ・カテゴリー共通の表示・編集処理
+
+    // #region　編集UIの描画・非表示判定＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿
+
+    // 共通のインライン編集表示描画処理
     const renderEditItem = (
         type: "tag" | "category", // 第1引数：編集対象の種類（タグ or カテゴリー）
         item: string, // 第2引数：タグ名またはカテゴリー名
@@ -167,7 +236,7 @@ function DLG0001TagEdit({ show, onClose }: Props) {
             (type === "category" || editingItem?.category === category);
 
         return (
-            // タグごとの表示領域
+            // 編集状態に応じた入力欄または通常のボタンを表示
             <div
                 key={`${type}-${category ?? ""}-${item}`}
                 className="tagedit-item-container"
@@ -223,11 +292,11 @@ function DLG0001TagEdit({ show, onClose }: Props) {
 
                 ) : (
 
-                    // 通常表示のタグをクリックすると編集を開始する
+                    // 通常表示のタグをクリックすると編集を開始する⇒②へ
                     <button
                         type="button"
                         className="record-tag-option"
-                        onClick={() => handleEditStart(type, item, category)}
+                        onClick={() => handleEditSwitch(type, item, category)}
                     >
                         {item}
                     </button>
@@ -236,11 +305,12 @@ function DLG0001TagEdit({ show, onClose }: Props) {
         );
     };
 
-    // ☆修正：useStateより後に非表示判定を配置
+   
     // 非表示の場合は何も表示しない
     if (!show) {
         return null;
     }
+    // #endregion
 
     return (
         <>
@@ -255,7 +325,7 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                         {/* ヘッダー */}
                         <div className="modal-header">
                             <h5 className="modal-title">タグ・カテゴリの編集</h5>
-                            <button type="button" className="btn-close" onClick={onClose} aria-label="閉じる"></button>
+                            <button type="button" className="btn-close" onClick={handleModalClose} aria-label="閉じる"></button>
                         </div>
 
                         {/* ボディ */}
@@ -268,9 +338,12 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                 <button
                                     type="button"
                                     className={`btn ${selectedFilter === "tag-edit" ? "active" : ""}`}
-                                    onClick={() => {
+                                    onClick={() => { 
+                                        // 編集キャンセルが完了しなければ画面を切り替えない
+                                        if (!handleEditCancel()) {
+                                            return;
+                                        }
                                         setSelectedFilter("tag-edit");
-                                        handleEditCancel();
                                     }}
                                 >
                                     タグ編集
@@ -279,9 +352,12 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                 <button
                                     type="button"
                                     className={`btn ${selectedFilter === "category-edit" ? "active" : ""}`}
-                                    onClick={() => {
+                                    onClick={() => {              
+                                        // 編集キャンセルが完了しなければ画面を切り替えない
+                                        if (!handleEditCancel()) {
+                                            return;
+                                        }
                                         setSelectedFilter("category-edit");
-                                        handleEditCancel();
                                     }}
                                 >
                                     カテゴリ編集
@@ -289,7 +365,7 @@ function DLG0001TagEdit({ show, onClose }: Props) {
 
                             </div>
 
-                            {/* ☆修正：選択されたボタンによって表示内容を切り替える */}
+                            {/* 選択されたボタンによって表示内容を切り替える */}
                             {selectedFilter === "tag-edit" ? (
 
                                 // タグ編集画面
@@ -305,10 +381,13 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                                     // 現在選択されているカテゴリ名を表示
                                                     value={selectedCategory}
 
-                                                    // カテゴリが変更されたらselectedCategoryを更新
+                                                    // プルダウンでカテゴリが変更されたらselectedCategoryを更新
                                                     onChange={(e) => {
+                                                        // 編集キャンセルが完了しなければカテゴリを変更しない
+                                                        if (!handleEditCancel()) {
+                                                            return;
+                                                        }
                                                         setSelectedCategory(e.target.value);
-                                                        handleEditCancel();
                                                     }}
                                                 >
                                                     {/* プルダウンの中に表示する選択肢を作成 */}
@@ -329,7 +408,7 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                         <div className="record-tags-list">
                                             <div className="record-tags-list-inner">
 
-                                                {/* ☆修正：共通のインライン編集表示を使用 */}
+                                                {/* 共通のインライン編集表示を使用 */}
                                                 {availableTags.map((tag) =>
                                                     renderEditItem("tag", tag, selectedCategory)
                                                 )}
@@ -337,6 +416,17 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                             </div>
                                         </div>
                                     </div>
+
+                                    {/* 新しいタグを追加 */}
+                                    <div className="saved-tag">
+                                        <span>新しいタグを追加</span>
+
+                                        <div className="record-add-item">
+                                            <input className="form-control record-add-input" type="text" placeholder="例：SF、アクション、ホラー" />
+                                            <button type="button" className="record-add-button">追加</button>
+                                        </div>
+                                    </div>
+
                                 </>
 
                             ) : (
@@ -350,7 +440,7 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                         <div className="record-tags-list">
                                             <div className="record-tags-list-inner">
 
-                                                {/* ☆修正：カテゴリ一覧にも共通のインライン編集表示を使用 */}
+                                                {/* カテゴリ一覧にも共通のインライン編集表示を使用 */}
                                                 {Object.keys(tagOptions).map((category) =>
                                                     renderEditItem("category", category)
                                                 )}
@@ -358,15 +448,23 @@ function DLG0001TagEdit({ show, onClose }: Props) {
                                             </div>
                                         </div>
                                     </div>
+
+                                    {/* 新しいカテゴリを追加 */}
+                                    <div className="saved-tag">
+                                        <span>新しいカテゴリ名を追加</span>
+
+                                        <div className="record-add-item">
+                                            <input className="form-control record-add-input" type="text" placeholder="例：監督、脚本家、出演者" />
+                                            <button type="button" className="record-add-button">追加</button>
+                                        </div>
+                                    </div>
+
                                 </>
 
                             )}
 
                         </div>
 
-                        {/* フッター */}
-                        {/* <div className="modal-footer">
-                        </div> */}
 
                     </div>
                 </div>
