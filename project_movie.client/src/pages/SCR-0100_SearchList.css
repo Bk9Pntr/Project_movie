@@ -1,0 +1,11 @@
+.Search-tag-trends {
+    margin: 12px 0;
+    width: 100%;
+    height: clamp(40px, 25vh, 90px); /* 最小の高さ,画面の高さの65%,最大の高さ */
+    overflow-y: auto; /* 超えたら縦スクロール */
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box; /* 枠線を含めて横幅100% */
+    border-radius: 10px; /* 角丸 */
+    background-color: #fff;
+}

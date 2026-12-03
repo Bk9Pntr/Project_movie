@@ -42,9 +42,7 @@ function App() {
 
             {/* 検索一覧画面 */}
             {currentPage === 'SCR-0100_SearchList' && (
-                <SCR0100SearchList
-                    onBack={() => setCurrentPage('home')}
-                />
+                <SCR0100SearchList />
             )}
         </div>
     );
