@@ -13,6 +13,7 @@ import SCR0300MovieList from './pages/SCR-0300_MovieList';
 import SCR0200ViewingRecord from './pages/SCR-0200_.ViewingRecord';
 import SCR0100SearchList from './pages/SCR-0100_SearchList';
 import CMN0200Menu from './pages/CMN-0200_Menu';
+import SCR1000ChangePassword from './pages/SCR-1000_ChangePassword';
 
 // 映画一覧の表示条件
 type MovieFilter = 'all' | 'interested' | 'favorite';
@@ -56,6 +57,7 @@ function App() {
                         onNavigateViewingRecord={() => setCurrentPage('searchListPage')}
                         onNavigateInterested={handleInterested}
                         onNavigateFavorite={handleFavorite}
+                        onNavigateChangePass={() => setCurrentPage('SCR1000ChangePassword')}
                     />
                 </aside>
 
@@ -86,6 +88,11 @@ function App() {
                     {/* 検索一覧画面 */}
                     {currentPage === 'searchListPage' && (
                         <SCR0100SearchList />
+                    )}
+
+                    {/* パスワード変更 */}
+                    {currentPage === 'searchListPage' && (
+                        <SCR1000ChangePassword />
                     )}
 
                 </main>

@@ -15,6 +15,7 @@ type MenuProps = {
     onNavigateViewingRecord: () => void;
     onNavigateInterested: () => void;
     onNavigateFavorite: () => void;
+    onNavigateChangePass: () => void;
 };
 
 // 親コンポーネント（App）から画面遷移関数を受け取る
@@ -24,7 +25,8 @@ function CMN0200Menu({
     onNavigateLibrary,
     onNavigateViewingRecord,
     onNavigateInterested,
-    onNavigateFavorite
+    onNavigateFavorite,
+    onNavigateChangePass
 }: MenuProps) {
 
     // 選択中のメニューを管理
@@ -37,71 +39,94 @@ function CMN0200Menu({
                 <h4 className="mb-4 text-center">MOVIE</h4>
 
                 <nav className="nav flex-row flex-md-column gap-2">
-                    <button
-                        className={`btn sidebar-btn ${activeMenu === "home" ? "active" : ""}`}
-                        onClick={() => {
-                            setActiveMenu("home");
-                            onNavigateHome();
-                        }}
-                    >
-                        <i className="bi bi-house-fill"></i>
-                        ホーム
-                    </button>
+                    <div className="sidebar-main-btn">
+                        <button
+                            className={`btn sidebar-btn ${activeMenu === "home" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("home");
+                                onNavigateHome();
+                            }}
+                        >
+                            <i className="bi bi-house-fill"></i>
+                            ホーム
+                        </button>
 
-                    <button
-                        className={`btn sidebar-btn ${activeMenu === "search" ? "active" : ""}`}
-                        onClick={() => {
-                            setActiveMenu("search");
-                            onNavigateViewingRecord();
-                        }}
-                    >
-                        <i className="bi bi-search"></i>
-                        映画を探す
-                    </button>
+                        <button
+                            className={`btn sidebar-btn ${activeMenu === "search" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("search");
+                                onNavigateViewingRecord();
+                            }}
+                        >
+                            <i className="bi bi-search"></i>
+                            映画を探す
+                        </button>
 
-                    <button
-                        className={`btn sidebar-btn ${activeMenu === "library" ? "active" : ""}`}
-                        onClick={() => {
-                            setActiveMenu("library");
-                            onNavigateSearch();
-                        }}
-                    >
-                        <i className="bi bi-clipboard2-data-fill"></i>
-                        ライブラリ
-                    </button>
+                        <button
+                            className={`btn sidebar-btn ${activeMenu === "library" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("library");
+                                onNavigateSearch();
+                            }}
+                        >
+                            <i className="bi bi-clipboard2-data-fill"></i>
+                            ライブラリ
+                        </button>
 
-                    <button
-                        className={`btn sidebar-btn ${activeMenu === "record" ? "active" : ""}`}
-                        onClick={() => {
-                            setActiveMenu("record");
-                            onNavigateLibrary();
-                        }}
-                    >
-                        <i className="bi bi-book-half"></i>
-                        鑑賞記録
-                    </button>
+                        <button
+                            className={`btn sidebar-btn ${activeMenu === "record" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("record");
+                                onNavigateLibrary();
+                            }}
+                        >
+                            <i className="bi bi-book-half"></i>
+                            鑑賞記録
+                        </button>
 
-                    <button
-                        className={`btn sidebar-btn ${activeMenu === "interested" ? "active" : ""}`}
-                        onClick={() => {
-                            setActiveMenu("interested");
-                            onNavigateInterested();
-                        }}
-                    >
-                        <i className="bi bi-camera-reels-fill"></i>
-                        観たい映画
-                    </button>
+                        <button
+                            className={`btn sidebar-btn ${activeMenu === "interested" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("interested");
+                                onNavigateInterested();
+                            }}
+                        >
+                            <i className="bi bi-camera-reels-fill"></i>
+                            観たい映画
+                        </button>
 
-                    <button
-                        className={`btn sidebar-btn ${activeMenu === "favorite" ? "active" : ""}`}
-                        onClick={() => {
-                            setActiveMenu("favorite");
-                            onNavigateFavorite();
-                        }}
-                    >
-                        <i className="bi bi-bookmark-fill"></i>
-                        マイリスト
-                    </button>
+                        <button
+                            className={`btn sidebar-btn ${activeMenu === "favorite" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("favorite");
+                                onNavigateFavorite();
+                            }}
+                        >
+                            <i className="bi bi-bookmark-fill"></i>
+                            マイリスト
+                        </button>
+                    </div>
+                    <div className="sidebar-sub-btn">
+                        <button
+                            className={`btn ${activeMenu === "ChangePass" ? "active" : ""}`}
+                            onClick={() => {
+                                setActiveMenu("ChangePass");
+                                onNavigateChangePass();
+                            }}
+                        >
+                            <i className="bi bi-key-fill"></i>
+                            パスワード変更
+                        </button>
+                        <button
+                            className={`btn`}
+                            onClick={() => {
+                            }}
+                        >
+                            <i className="bi bi-box-arrow-right"></i>
+                            ログアウト
+                        </button>
+
+                    </div>
                 </nav>
             </div>
 
@@ -115,12 +140,12 @@ function CMN0200Menu({
                     <button
                         className="navbar-toggler"
                         type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#navbarSupportedContent"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation"
+                        data-bs-toggle="collapse" // クリック時にメニューの開閉を切り替える 
+                        data-bs-target="#navbarSupportedContent" // 開閉する対象の要素を指定
+                        aria-controls="navbarSupportedContent" // 操作対象の要素IDを指定（アクセシビリティ用）
+                        aria-expanded="false" // 初期状態は閉じていることを示す
                     >
+                        {/* ハンバーガーアイコン */}
                         <span className="navbar-toggler-icon"></span>
                     </button>
 
@@ -199,9 +224,38 @@ function CMN0200Menu({
                                 </button>
                             </li>
 
+                            <div className="sidebar-sub-btn">
+                                <li className="nav-item">
+                                    <button
+                                        className={`btn ${activeMenu === "ChangePass" ? "active" : ""}`}
+                                        onClick={() => {
+                                            setActiveMenu("ChangePass");
+                                            onNavigateChangePass();
+                                        }}
+                                    >
+                                        <i className="bi bi-key-fill"></i>
+                                        パスワード変更
+                                    </button>
+                                </li>
+                                <li className="nav-item">
+                                    <button
+                                        className={`btn`}
+                                        onClick={() => {
+                                        }}
+                                    >
+                                        <i className="bi bi-box-arrow-right"></i>
+                                        ログアウト
+                                    </button>
+                                </li>
+                            </div>
+
+
                         </ul>
                     </div>
+
                 </div>
+
+
             </nav>
         </>
     );

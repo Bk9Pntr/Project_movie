@@ -19,24 +19,19 @@
 }
 
     /* マウスを乗せたとき */
-.sidebar-btn:hover,
-.sidebar-btn.active {
-    background-color: #E8E9DE;
-    color: #333;
-}
+    .sidebar-btn:hover,
+    .sidebar-btn.active {
+        background-color: #E8E9DE;
+        color: #333;
+    }
 
-/* クリック後のフォーカス時も色を維持 */
-.sidebar-btn:focus,
-.sidebar-btn:active {
-    background-color: #E8E9DE;
-    color: #333;
-    box-shadow: none;
-}
-
-/* アイコン */
-.bi {
-    margin-right: 10px;
-}
+    /* クリック後のフォーカス時も色を維持 */
+    .sidebar-btn:focus,
+    .sidebar-btn:active {
+        background-color: #E8E9DE;
+        color: #333;
+        box-shadow: none;
+    }
 
 /*メニューバーの横幅を固定*/
 @media (min-width: 768px) {
@@ -46,6 +41,8 @@
         max-width: 220px;
     }
 }
+
+
 /* #endregion */
 
 /* #region --------------------------- 画面幅が767px以下（小さい画面） --------------------------- */
@@ -54,17 +51,29 @@
     background-color: #E8E9DE !important;
 }
 
-/* メニューボタンの上枠線を設定 */
-@media (max-width: 767px) {
-    .sidebar-btn {
-        border-top: 2px solid #E8E9DE;
-    }
+/* #endregion */
 
-    /* クリック時の枠線を上書き */
-    .sidebar-btn:active,
-    .sidebar-btn.active {
-        border-color: #E8E9DE !important;
-    }
+
+/* #region --------------------------- 大小画面　共通設定 --------------------------- */
+/* メニューボタンの上枠線を設定 */
+.sidebar-btn {
+    border-top: 2px solid #E8E9DE;
 }
 
+/* クリック時の枠線を上書き */
+.sidebar-btn:active,
+.sidebar-btn.active {
+    border-color: #E8E9DE !important;
+}
+
+/* アイコン */
+.bi {
+    margin-right: 10px;
+}
+
+/* パスワード変更・ログアウト */
+.sidebar-sub-btn button {
+    font-size: 13px !important;
+    border: none; /* 枠線なし */
+}
 /* #endregion */
