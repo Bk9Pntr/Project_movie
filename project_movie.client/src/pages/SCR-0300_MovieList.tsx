@@ -4,19 +4,24 @@
 //【画面概要】
 // ユーザーの登録した映画を一覧で管理し表示する画面
 // ==================================================
-import { useState } from "react"; // ボタンの選択状態管理
 import "./SCR-0300_MovieList.css";
 
-// 画面遷移用のProps
+import { useState, useEffect } from "react";
+// 画面遷移用のProps(親コンポーネントから受け取るPropsの型を定義)
 type Props = {
-    onBack: () => void; // ホーム画面に戻るための関数
     onNavigate: () => void; //　映画追加画面に遷移するための関数
+    initialFilter: "all" | "interested" | "favorite";
 };
 
-function SCR0300MovieList({ onBack, onNavigate }: Props) {
+function SCR0300MovieList({ onNavigate, initialFilter }: Props) {
 
     // 選択状態を管理する変数を設定(すべて表示:all、お気に入り:favorite、気になる映画:active))
-    const [selectedFilter, setSelectedFilter] = useState("all");
+    const [selectedFilter, setSelectedFilter] = useState<"all" | "interested" | "favorite">(initialFilter);
+
+    // メニューから渡された表示条件を反映
+    useEffect(() => {
+        setSelectedFilter(initialFilter);
+    }, [initialFilter]);
 
     // お気に入り状態
     const [isFavorite, setIsFavorite] = useState(false);
@@ -545,10 +550,6 @@ function SCR0300MovieList({ onBack, onNavigate }: Props) {
                     </li>
                 </ul>
             </nav>
-
-            {/* <button onClick={onBack}>
-                ホームに戻る
-            </button> */}
 
         </div>
     );

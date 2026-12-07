@@ -39,6 +39,22 @@ h2 {
         padding: 12px;
     }
 }
+
+/* 大画面時のサイドメニューの幅を固定 */
+@media (min-width: 768px) {
+    .app-sidebar {
+        width: 220px;
+        min-width: 220px;
+        max-width: 220px;
+        flex-shrink: 0; /* メイン画面に押されて縮まないようにする */
+    }
+}
+
+/* メイン画面が残りの幅を使用する */
+.app-main {
+    flex: 1; /* サイドメニュー以外の残りの幅を使用する */
+    min-width: 0; /* コンテンツによって横幅が押し広げられるのを防ぐ */
+}
 /* #endregion */
 
 

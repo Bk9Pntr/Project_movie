@@ -1,0 +1,70 @@
+
+/* #region --------------------------- 画面幅が768px以上（大きい画面） --------------------------- */
+.sidebar-center {
+    background-color: #E8E9DE;
+    width: 100%;
+    height: 100%;
+    padding: 16px;
+}
+
+/* メニューの基本設定 */
+.sidebar-btn {
+    background-color: white;
+    color: #333;
+    border: none;
+    border-radius: 0;
+    text-align: left;
+    width: 100%;
+    padding: 8px 12px;
+}
+
+    /* マウスを乗せたとき */
+.sidebar-btn:hover,
+.sidebar-btn.active {
+    background-color: #E8E9DE;
+    color: #333;
+}
+
+/* クリック後のフォーカス時も色を維持 */
+.sidebar-btn:focus,
+.sidebar-btn:active {
+    background-color: #E8E9DE;
+    color: #333;
+    box-shadow: none;
+}
+
+/* アイコン */
+.bi {
+    margin-right: 10px;
+}
+
+/*メニューバーの横幅を固定*/
+@media (min-width: 768px) {
+    .sidebar-center {
+        width: 220px;
+        min-width: 220px;
+        max-width: 220px;
+    }
+}
+/* #endregion */
+
+/* #region --------------------------- 画面幅が767px以下（小さい画面） --------------------------- */
+/* ナビゲーションバー */
+.navbar.bg-body-tertiary {
+    background-color: #E8E9DE !important;
+}
+
+/* メニューボタンの上枠線を設定 */
+@media (max-width: 767px) {
+    .sidebar-btn {
+        border-top: 2px solid #E8E9DE;
+    }
+
+    /* クリック時の枠線を上書き */
+    .sidebar-btn:active,
+    .sidebar-btn.active {
+        border-color: #E8E9DE !important;
+    }
+}
+
+/* #endregion */
